@@ -151,6 +151,10 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                   Expanded(
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 240),
+                      layoutBuilder: (cur, prev) => Stack(
+                        alignment: Alignment.topCenter,
+                        children: [...prev, ?cur],
+                      ),
                       child: switch (_stage) {
                         _Stage.welcome => LandingView(
                           key: const ValueKey('welcome'),

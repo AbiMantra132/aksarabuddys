@@ -29,80 +29,82 @@ class QuestionView extends StatelessWidget {
     final c = context.colors;
     final hasScript = question.balinesePrompt != null;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacingTokens.space20,
-        AppSpacingTokens.space16,
-        AppSpacingTokens.space20,
-        AppSpacingTokens.space24,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            'PERTANYAAN ${stepIndex + 1} DARI $totalSteps',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.9,
-              color: c.accent,
-            ),
-          ),
-          const SizedBox(height: AppSpacingTokens.space8),
-          Text(
-            question.question,
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: c.inkPrimary,
-              letterSpacing: -0.5,
-              height: 1.2,
-            ),
-          ),
-          const SizedBox(height: AppSpacingTokens.space8),
-          Text(
-            question.subtitle,
-            style: TextStyle(
-              fontSize: 14.5,
-              fontWeight: FontWeight.w500,
-              color: c.inkSecondary,
-              height: 1.35,
-            ),
-          ),
-          if (hasScript) ...[
-            const SizedBox(height: AppSpacingTokens.space20),
-            Container(
-              width: double.infinity,
-              height: 132,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacingTokens.space20,
-                vertical: AppSpacingTokens.space12,
+    return SizedBox.expand(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacingTokens.space20,
+          AppSpacingTokens.space16,
+          AppSpacingTokens.space20,
+          AppSpacingTokens.space24,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'PERTANYAAN ${stepIndex + 1} DARI $totalSteps',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.9,
+                color: c.accent,
               ),
-              decoration: BoxDecoration(
-                color: c.surfaceLowest,
-                borderRadius: BorderRadius.circular(AppSpacingTokens.radius24),
-                border: Border.all(color: c.flashcardBorder, width: 2),
-                boxShadow: [
-                  BoxShadow(color: c.surfaceLip, offset: const Offset(0, 4)),
-                ],
-              ),
-              alignment: Alignment.center,
-              child: BalineseText(
-                question.balinesePrompt!,
-                size: question.balinesePrompt!.length <= 2 ? 60 : 38,
+            ),
+            const SizedBox(height: AppSpacingTokens.space8),
+            Text(
+              question.question,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
                 color: c.inkPrimary,
-                semanticLabel: question.balineseSemantic,
-                scaleDown: true,
+                letterSpacing: -0.5,
+                height: 1.2,
               ),
+            ),
+            const SizedBox(height: AppSpacingTokens.space8),
+            Text(
+              question.subtitle,
+              style: TextStyle(
+                fontSize: 14.5,
+                fontWeight: FontWeight.w500,
+                color: c.inkSecondary,
+                height: 1.35,
+              ),
+            ),
+            if (hasScript) ...[
+              const SizedBox(height: AppSpacingTokens.space20),
+              Container(
+                width: double.infinity,
+                height: 132,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacingTokens.space20,
+                  vertical: AppSpacingTokens.space12,
+                ),
+                decoration: BoxDecoration(
+                  color: c.surfaceLowest,
+                  borderRadius: BorderRadius.circular(AppSpacingTokens.radius24),
+                  border: Border.all(color: c.flashcardBorder, width: 2),
+                  boxShadow: [
+                    BoxShadow(color: c.surfaceLip, offset: const Offset(0, 4)),
+                  ],
+                ),
+                alignment: Alignment.center,
+                child: BalineseText(
+                  question.balinesePrompt!,
+                  size: question.balinesePrompt!.length <= 2 ? 60 : 38,
+                  color: c.inkPrimary,
+                  semanticLabel: question.balineseSemantic,
+                  scaleDown: true,
+                ),
+              ),
+            ],
+            const SizedBox(height: AppSpacingTokens.space20),
+            QuestionOptionsList(
+              options: question.options,
+              selected: selectedOption,
+              onSelect: onSelect,
             ),
           ],
-          const SizedBox(height: AppSpacingTokens.space20),
-          QuestionOptionsList(
-            options: question.options,
-            selected: selectedOption,
-            onSelect: onSelect,
-          ),
-        ],
+        ),
       ),
     );
   }
