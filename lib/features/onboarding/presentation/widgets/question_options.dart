@@ -4,8 +4,11 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/tactile_tile.dart';
 import '../../data/assessment_questions.dart';
 
-class QuestionGridOptions extends StatelessWidget {
-  const QuestionGridOptions({
+/// Strictly consistent 1-column vertical option list for all 5 questionnaire
+/// steps: identical font size (16sp w700), centered text, high Blue & White
+/// contrast, and zero icons or chevrons.
+class QuestionOptionsList extends StatelessWidget {
+  const QuestionOptionsList({
     super.key,
     required this.options,
     required this.selected,
@@ -20,117 +23,32 @@ class QuestionGridOptions extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Column(
-      children: [
-        for (var i = 0; i < options.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: AppSpacingTokens.space12),
-          Row(
-            children: [
-              Expanded(
-                child: TactileTile(
-                  feedback: selected == i
-                      ? TileFeedback.selected
-                      : TileFeedback.idle,
-                  semanticLabel: options[i].label,
-                  onTap: () => onSelect(i),
-                  child: Center(
-                    child: Text(
-                      options[i].label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: selected == i ? c.accent : c.inkPrimary,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              if (i + 1 < options.length) ...[
-                const SizedBox(width: AppSpacingTokens.space12),
-                Expanded(
-                  child: TactileTile(
-                    feedback: selected == i + 1
-                        ? TileFeedback.selected
-                        : TileFeedback.idle,
-                    semanticLabel: options[i + 1].label,
-                    onTap: () => onSelect(i + 1),
-                    child: Center(
-                      child: Text(
-                        options[i + 1].label,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: selected == i + 1 ? c.accent : c.inkPrimary,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-class QuestionRowOptions extends StatelessWidget {
-  const QuestionRowOptions({
-    super.key,
-    required this.options,
-    required this.selected,
-    required this.onSelect,
-  });
-
-  final List<AssessmentOption> options;
-  final int? selected;
-  final ValueChanged<int> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < options.length; i++) ...[
-          if (i > 0) const SizedBox(height: AppSpacingTokens.space8),
+          if (i > 0) const SizedBox(height: AppSpacingTokens.space12),
           TactileTile(
-            feedback: selected == i ? TileFeedback.selected : TileFeedback.idle,
+            feedback: TileFeedback.idle,
+            solidColor: selected == i ? c.accent : c.surfaceLowest,
+            solidLip: selected == i ? c.accentLip : c.surfaceLip,
+            radius: AppSpacingTokens.radius20,
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacingTokens.space16,
-              vertical: AppSpacingTokens.space12,
+              horizontal: AppSpacingTokens.space20,
+              vertical: AppSpacingTokens.space16,
             ),
             semanticLabel: options[i].label,
             onTap: () => onSelect(i),
-            child: Row(
-              children: [
-                if (options[i].icon != null) ...[
-                  Icon(
-                    options[i].icon,
-                    size: 20,
-                    color: selected == i ? c.accent : c.inkSecondary,
-                  ),
-                  const SizedBox(width: AppSpacingTokens.space12),
-                ],
-                Expanded(
-                  child: Text(
-                    options[i].label,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: selected == i ? c.accent : c.inkPrimary,
-                    ),
-                  ),
+            child: Center(
+              child: Text(
+                options[i].label,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  height: 1.25,
+                  color: selected == i ? Colors.white : c.inkPrimary,
                 ),
-                Icon(
-                  selected == i
-                      ? Icons.check_circle_rounded
-                      : Icons.chevron_right_rounded,
-                  size: 20,
-                  color: selected == i ? c.accent : c.inkSecondary,
-                ),
-              ],
+              ),
             ),
           ),
         ],

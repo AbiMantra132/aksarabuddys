@@ -130,11 +130,11 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                 children: [
                   if (!isWelcome)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacingTokens.space12,
-                        AppSpacingTokens.space8,
-                        AppSpacingTokens.space20,
-                        AppSpacingTokens.space4,
+                      padding: EdgeInsets.fromLTRB(
+                        (_canGoBackInternally || widget.canPop) ? 8 : 20,
+                        12,
+                        20,
+                        4,
                       ),
                       child: Row(
                         children: [
@@ -142,14 +142,9 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                             IconButton(
                               tooltip: 'Kembali',
                               onPressed: _handleBack,
-                              icon: Icon(
-                                Icons.arrow_back_rounded,
-                                color: c.inkSecondary,
-                              ),
+                              icon: Icon(Icons.arrow_back_rounded, color: c.inkPrimary),
                             ),
-                          Expanded(
-                            child: GlossyProgressBar(value: _progress, height: 13),
-                          ),
+                          Expanded(child: GlossyProgressBar(value: _progress, height: 12)),
                         ],
                       ),
                     ),

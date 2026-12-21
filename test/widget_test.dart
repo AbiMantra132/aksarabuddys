@@ -143,6 +143,13 @@ void main() {
       }
 
       await tapAndAdvance('Belum pernah belajar');
+      // Verifikasi pertanyaan 2 memakai 1 kolom vertikal (bukan grid 2x2) & tanpa ikon chevron
+      final q2y1 = tester.getCenter(find.text('Ha')).dy;
+      final q2y2 = tester.getCenter(find.text('Na')).dy;
+      final q2y3 = tester.getCenter(find.text('Ca')).dy;
+      final q2y4 = tester.getCenter(find.text('Belum tahu')).dy;
+      expect(q2y1 < q2y2 && q2y2 < q2y3 && q2y3 < q2y4, isTrue);
+      expect(find.byIcon(Icons.chevron_right_rounded), findsNothing);
       await tapAndAdvance('Belum tahu');
       await tapAndAdvance('Belum tahu');
       await tapAndAdvance('Belum tahu');

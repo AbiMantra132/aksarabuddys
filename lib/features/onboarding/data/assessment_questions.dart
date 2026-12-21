@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
 @immutable
 class AssessmentOption {
-  const AssessmentOption(this.label, this.points, {this.icon});
+  const AssessmentOption(this.label, this.points);
 
   final String label;
   final int points;
-  final IconData? icon;
 }
 
 @immutable
@@ -18,7 +17,6 @@ class AssessmentQuestion {
     required this.options,
     this.balinesePrompt,
     this.balineseSemantic,
-    this.useGrid = false,
   });
 
   final String tag;
@@ -26,7 +24,6 @@ class AssessmentQuestion {
   final String subtitle;
   final String? balinesePrompt;
   final String? balineseSemantic;
-  final bool useGrid;
   final List<AssessmentOption> options;
 }
 
@@ -36,17 +33,9 @@ const assessmentQuestions = <AssessmentQuestion>[
     question: 'Halo! Seberapa kenal kamu dengan Aksara Bali?',
     subtitle: 'Pilih kondisi yang paling menggambarkan dirimu.',
     options: [
-      AssessmentOption('Belum pernah belajar', 0, icon: Icons.explore_outlined),
-      AssessmentOption(
-        'Hafal beberapa aksara dasar',
-        2,
-        icon: Icons.auto_stories_outlined,
-      ),
-      AssessmentOption(
-        'Sudah bisa baca kata & kalimat',
-        3,
-        icon: Icons.workspace_premium_outlined,
-      ),
+      AssessmentOption('Belum pernah belajar', 0),
+      AssessmentOption('Hafal beberapa aksara dasar', 2),
+      AssessmentOption('Sudah bisa baca kata & kalimat', 3),
     ],
   ),
   AssessmentQuestion(
@@ -55,7 +44,6 @@ const assessmentQuestions = <AssessmentQuestion>[
     subtitle: 'Ketuk salah satu jawaban di bawah.',
     balinesePrompt: 'ᬳ',
     balineseSemantic: 'Aksara Bali yang ditanyakan',
-    useGrid: true,
     options: [
       AssessmentOption('Ha', 2),
       AssessmentOption('Na', 0),
@@ -69,7 +57,6 @@ const assessmentQuestions = <AssessmentQuestion>[
     subtitle: 'Coba gabungkan bunyi kedua aksaranya.',
     balinesePrompt: 'ᬫᬢ',
     balineseSemantic: 'Kata Aksara Bali dua huruf',
-    useGrid: true,
     options: [
       AssessmentOption('Mata', 2),
       AssessmentOption('Raja', 0),
@@ -95,21 +82,9 @@ const assessmentQuestions = <AssessmentQuestion>[
     question: 'Apa yang paling ingin kamu mulai dulu?',
     subtitle: 'Semua materi tetap terbuka kapan saja.',
     options: [
-      AssessmentOption(
-        'Mengenal 18 aksara dasar',
-        0,
-        icon: Icons.style_outlined,
-      ),
-      AssessmentOption(
-        'Latihan soal kata & arti',
-        1,
-        icon: Icons.edit_note_rounded,
-      ),
-      AssessmentOption(
-        'Membaca kalimat Aksara Bali',
-        2,
-        icon: Icons.short_text_rounded,
-      ),
+      AssessmentOption('Mengenal 18 aksara dasar', 0),
+      AssessmentOption('Latihan soal kata & arti', 1),
+      AssessmentOption('Membaca kalimat Aksara Bali', 2),
     ],
   ),
 ];
