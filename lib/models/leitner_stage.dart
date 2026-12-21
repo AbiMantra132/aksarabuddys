@@ -1,7 +1,7 @@
 import '../services/leitner_service.dart';
 
-/// Intuitive learning-rate progression metadata mapped 1:1 to the 5 Leitner
-/// retention intervals (1, 2, 4, 8, 16 days) without cryptic "K1-K5" labels.
+/// Staged progression metadata mapped 1:1 to Leitner Boxes 1-5
+/// (Tahap 1 through Tahap 5; intervals: 1, 2, 4, 8, 16 days).
 class LeitnerStage {
   const LeitnerStage({
     required this.box,
@@ -24,8 +24,8 @@ class LeitnerStage {
   static const List<LeitnerStage> all = [
     LeitnerStage(
       box: 1,
-      shortLabel: 'Baru',
-      stageLabel: 'Baru',
+      shortLabel: 'Tahap 1',
+      stageLabel: 'Tahap 1',
       title: 'Baru Kenal',
       masteryPercent: 0,
       intervalDays: 1,
@@ -33,8 +33,8 @@ class LeitnerStage {
     ),
     LeitnerStage(
       box: 2,
-      shortLabel: 'Kenal',
-      stageLabel: 'Kenal',
+      shortLabel: 'Tahap 2',
+      stageLabel: 'Tahap 2',
       title: 'Mulai Ingat',
       masteryPercent: 25,
       intervalDays: 2,
@@ -42,8 +42,8 @@ class LeitnerStage {
     ),
     LeitnerStage(
       box: 3,
-      shortLabel: 'Ingat',
-      stageLabel: 'Ingat',
+      shortLabel: 'Tahap 3',
+      stageLabel: 'Tahap 3',
       title: 'Makin Lancar',
       masteryPercent: 50,
       intervalDays: 4,
@@ -51,8 +51,8 @@ class LeitnerStage {
     ),
     LeitnerStage(
       box: 4,
-      shortLabel: 'Lancar',
-      stageLabel: 'Lancar',
+      shortLabel: 'Tahap 4',
+      stageLabel: 'Tahap 4',
       title: 'Hampir Hafal',
       masteryPercent: 75,
       intervalDays: 8,
@@ -60,8 +60,8 @@ class LeitnerStage {
     ),
     LeitnerStage(
       box: 5,
-      shortLabel: 'Hafal',
-      stageLabel: 'Hafal',
+      shortLabel: 'Tahap 5',
+      stageLabel: 'Tahap 5',
       title: 'Sudah Hafal',
       masteryPercent: 100,
       intervalDays: 16,

@@ -36,7 +36,7 @@ class VerticalBoxChart extends StatelessWidget {
                 ),
               ),
               Text(
-                'Baru → Hafal',
+                'Tahap 1–5',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
@@ -141,14 +141,16 @@ class _CapsuleBarColumn extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          stage.shortLabel,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-            color: c.inkPrimary,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            stage.shortLabel,
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w800,
+              color: c.inkPrimary,
+            ),
           ),
         ),
         Text(
