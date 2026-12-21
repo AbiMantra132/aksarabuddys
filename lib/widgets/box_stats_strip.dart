@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_tokens.dart';
+import '../models/leitner_stage.dart';
 
 /// Compact 5-box Leitner count visualization using centralized color tokens
 /// and >= 48dp touch targets.
@@ -121,9 +122,11 @@ class BoxStatsStrip extends StatelessWidget {
                             ),
                             const SizedBox(height: AppSpacingTokens.space4),
                             Text(
-                              'K${i + 1}',
+                              LeitnerStage.forBox(i + 1).shortLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 10.5,
                                 fontWeight: FontWeight.w700,
                                 color: c.inkSecondary,
                               ),

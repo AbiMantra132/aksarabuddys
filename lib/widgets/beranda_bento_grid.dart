@@ -83,7 +83,7 @@ class _StageBentoTile extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'K${stage.box}',
+                        stage.shortLabel.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 0.6, color: tone),

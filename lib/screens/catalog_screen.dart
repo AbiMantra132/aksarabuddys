@@ -124,7 +124,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
             onSelected: (box) => setState(() => _boxFilter = box == 0 ? null : box),
             itemBuilder: (_) => [
               const PopupMenuItem(value: 0, child: Text('Semua Status Hafalan')),
-              for (final s in LeitnerStage.all) PopupMenuItem(value: s.box, child: Text('${s.stageLabel} · ${s.title} (${s.intervalDays} hari)')),
+              for (final s in LeitnerStage.all) PopupMenuItem(value: s.box, child: Text('${s.title} · ulang ${s.intervalDays} hari')),
             ],
           ),
           if (!_showSentences)

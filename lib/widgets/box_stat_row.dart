@@ -47,8 +47,8 @@ class BoxStatRow extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 48,
+                height: 36,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: color,
@@ -57,9 +57,9 @@ class BoxStatRow extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  'K$box',
+                  '${stage.masteryPercent}%',
                   style: const TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 12.5,
                     fontWeight: FontWeight.w800,
                     color: Colors.white,
                   ),

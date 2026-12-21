@@ -36,7 +36,7 @@ class VerticalBoxChart extends StatelessWidget {
                 ),
               ),
               Text(
-                'Kotak 1–5',
+                'Baru → Hafal',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
@@ -142,9 +142,11 @@ class _CapsuleBarColumn extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'K${stage.box}',
+          stage.shortLabel,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 12.5,
+            fontSize: 12,
             fontWeight: FontWeight.w800,
             color: c.inkPrimary,
           ),
