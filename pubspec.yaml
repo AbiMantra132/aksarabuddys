@@ -1,0 +1,37 @@
+name: belajar_aksara_bali
+description: Flashcard Aksara Bali dengan sistem kotak Leitner.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.5.3
+  flutter_tts: ^4.2.3
+  intl: ^0.20.2
+  provider: ^6.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Noto Sans Balinese
+      fonts:
+        - asset: assets/fonts/NotoSansBalinese.ttf
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans.ttf
+  assets:
+    - assets/fonts/NotoSansBalinese-OFL.txt
+    - assets/fonts/PlusJakartaSans-OFL.txt
+    - assets/images/mascot_learner.png
+    - assets/images/mascot_jalak.png
