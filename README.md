@@ -10,7 +10,7 @@
 ![Tests](https://img.shields.io/badge/Tests-17%20Passing-00B843?style=flat-square)
 ![Dataset](https://img.shields.io/badge/Dataset-75%20Aksara%20%287%20Kategori%29-2563EB?style=flat-square)
 
-[Fitur Utama](#fitur-utama) · [Aturan Leitner](#aturan-bisnis-5-kotak-leitner) · [Arsitektur & Alur Data](#arsitektur--alur-data) · [Struktur Branch](#struktur-branch-git) · [Screenshot](#screenshot-aplikasi) · [Cara Menjalankan](#cara-menjalankan)
+[Fitur Utama](#fitur-utama) · [Aturan Leitner](#aturan-bisnis-5-kotak-leitner) · [Cara Kerja & Alur Data](#cara-kerja--alur-data-aplikasi) · [Struktur Branch](#struktur-branch-git) · [Screenshot](#screenshot-aplikasi) · [Cara Menjalankan](#cara-menjalankan)
 
 </div>
 
@@ -63,45 +63,54 @@ Semua kartu baru dimulai di **Tahap 1 (Kotak 1)**. Jawaban **Benar** menaikkan k
 
 ---
 
-## Arsitektur & Alur Data
+## Cara Kerja & Alur Data Aplikasi
 
-Aplikasi menerapkan **Layered + Modular Feature Architecture** dengan state management **`Provider` (`ChangeNotifier`)**, penyimpanan lokal **`SharedPreferences`**, dan **Unidirectional Data Flow**:
+Aplikasi memisahkan kode tampilan (*UI*) dari kode logika dan penyimpanan data. Pengelolaan data bersama memakai **`Provider`** (`ChangeNotifier`), sedangkan penyimpanan lokal memakai **`SharedPreferences`** agar progres tetap tersimpan saat aplikasi ditutup.
 
 ```mermaid
 flowchart LR
-    A["UI Screen (Tap / Input)"] -->|"context.read()"| B["Service (LeitnerService / ProfileService)"]
-    B --> C["Pure Dart Rules (LeitnerRules / Validator)"]
+    A["1. Pengguna Menekan Tombol\n(Benar / Salah / Simpan Kartu)"] --> B["2. Service Menerima Aksi\n(LeitnerService / ProfileService)"]
+    B --> C["3. Hitung Aturan Leitner\n(pindah kotak & tanggal ulang)"]
     C --> B
-    B -->|"JSON Serialize"| D["SharedPreferences (Local Storage)"]
-    B -->|"notifyListeners()"| E["UI Rebuild via context.watch()"]
+    B --> D["4. Simpan ke Memori HP\n(SharedPreferences)"]
+    B --> E["5. Semua Layar Otomatis Update\n(Beranda, Belajar, Kartu, Statistik)"]
 ```
+
+**Penjelasan alur data dari input sampai tampil di layar:**
+1. **Pengguna Menekan Tombol:** Pengguna melakukan aksi di layar (misalnya menekan **Benar/Salah** di flashcard, menambah kartu baru, atau memilih level kuesioner).
+2. **Service Menerima Aksi:** Layar mengirim data ke `LeitnerService` atau `ProfileService` menggunakan `context.read()`.
+3. **Hitung Aturan Leitner:** Fungsi di `LeitnerRules` menentukan kotak tujuan baru dan jadwal ulangnya (`1, 2, 4, 8, atau 16 hari`).
+4. **Simpan ke Memori HP:** Data terbaru langsung disimpan ke `SharedPreferences` agar tidak hilang saat aplikasi ditutup dan dibuka kembali.
+5. **Layar Otomatis Update:** Service memanggil `notifyListeners()`, sehingga semua halaman yang memantau dengan `context.watch()` (**Beranda**, **Mode Belajar**, **Kartu**, dan **Statistik**) langsung menampilkan data terbaru.
+
+### Struktur Folder (`lib/`)
 
 ```text
 lib/
-├── main.dart         # Entry point, SharedPreferences init, MultiProvider & routing root
-├── models/           # Model data murni (fromMap/toMap, fromJson/toJson)
-├── data/             # Dataset bawaan (75 aksara, kalimat, bank soal)
-├── services/         # Aturan bisnis murni (LeitnerRules, Validator), Storage & ChangeNotifier
-├── screens/          # Layar utama (Splash, Assessment, HomeShell, Beranda, Study, Catalog, Quiz, Stats)
-├── widgets/          # Komponen UI lintas layar (HeroCard, BentoGrid, Chart, StatRow)
-├── core/             # Theme tokens, TTS service, BalineseText, widget dasar
-└── features/         # Sub-komponen spesifik per fitur (onboarding, learning, practice, library, home)
+├── main.dart         # Titik awal aplikasi, inisialisasi SharedPreferences & Provider
+├── models/           # Struktur data utama (kartu aksara, progres kotak, level, tahap)
+├── data/             # Data bawaan aplikasi (75 aksara Bali, contoh kalimat, soal kuis)
+├── services/         # Aturan kotak Leitner, validasi form, penyimpanan lokal & Provider
+├── screens/          # Halaman utama (Splash, Kuesioner, Beranda, Belajar, Kartu, Kuis, Statistik)
+├── widgets/          # Komponen UI yang dipakai di beberapa halaman (kartu hero, grafik, dll.)
+├── core/             # Pengaturan tema/warna, suara pelafalan (TTS), dan widget dasar
+└── features/         # Komponen tampilan khusus untuk masing-masing fitur
 ```
 
 ---
 
 ## Struktur Branch Git
 
-Repository menerapkan workflow subset **`feature/*`** terpisah sebelum integrasi ke `develop` dan rilis ke `main`:
+Pengembangan fitur dipisah per branch **`feature/*`** sebelum digabung ke `develop` dan dirilis ke `main`:
 
-| Branch | Peran / Status |
+| Branch | Peran / Cakupan Fitur |
 | :--- | :--- |
 | `main` | Branch rilis stabil produksi (`v1.0.0`, lulus `flutter test` & `flutter analyze`). |
-| `develop` | Branch integrasi utama penggabungan seluruh modul fitur. |
+| `develop` | Branch integrasi utama tempat penggabungan seluruh branch fitur. |
 | `feature/onboarding-kuesioner` | Splash screen animasi pembuka, kuesioner 5 soal, dan penentuan level awal. |
 | `feature/belajar-leitner` | Flashcard 3D 180°, penjadwalan 5 Kotak Leitner (`1–16` hari), dan Baca Kalimat. |
 | `feature/kartu-crud` | Katalog 75 aksara (7 kategori), pencarian, filter tahap, dan form CRUD tervalidasi. |
-| `feature/kuis-wayground` | Mode Kuis fokus (lobby start, opsi vertikal 1–4, auto-advance, skor streak). |
+| `feature/kuis-wayground` | Mode Kuis fokus (lobby start, opsi vertikal 1–4, auto-lanjut, skor streak). |
 | `feature/statistik-progres` | Ringkasan hafalan berbobot, grafik kapsul Tahap 1–5, dan Rincian Hafalan. |
 
 ---
