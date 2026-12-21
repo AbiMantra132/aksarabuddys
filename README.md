@@ -88,7 +88,32 @@ File APK hasil build tersedia di `build/app/outputs/flutter-apk/aksarabuddy.apk`
 
 ## Screenshot Aplikasi
 
-1. **Splash Screen & Kuesioner:** `screenshots/01_splash_kuesioner.png`
-2. **Beranda & Mode Belajar Flashcard:** `screenshots/02_belajar_flashcard.png`
-3. **Statistik 5 Kotak Leitner (Tahap 1–5):** `screenshots/03_statistik_kotak.png`
-4. **Mode Kuis & Manajemen Kartu CRUD:** `screenshots/04_kuis_kartu_crud.png`
+### 1. Splash Screen & Kuesioner Penentuan Level
+
+| Splash Screen (`AksaraBuddy`) | Kuesioner Penentuan Level | Hasil Kuesioner & Pilih Level |
+| :---: | :---: | :---: |
+| <img src="screenshots/01_splash_screen.png" alt="Splash Screen AksaraBuddy" width="240" /> | <img src="screenshots/02_kuesioner_pertanyaan.jpg" alt="Kuesioner Pertanyaan 1 dari 5" width="240" /> | <img src="screenshots/03_hasil_kuesioner_level.jpg" alt="Hasil Kuesioner Pilih Level" width="240" /> |
+
+### 2. Mode Belajar Flashcard (Sistem 5 Kotak Leitner)
+
+| Sisi Depan Kartu + Audio Pelafalan | Sisi Belakang Kartu + Benar / Salah |
+| :---: | :---: |
+| <img src="screenshots/04_flashcard_depan.jpg" alt="Flashcard Sisi Depan" width="240" /> | <img src="screenshots/05_flashcard_belakang.jpg" alt="Flashcard Sisi Belakang" width="240" /> |
+
+### 3. Statistik 5 Kotak Leitner (Tahap 1–5)
+
+| Ringkasan Hafalan, Grafik Distribusi & Rincian Tahap 1–5 |
+| :---: |
+| <img src="screenshots/09_statistik_leitner.jpg" alt="Statistik 5 Kotak Leitner" width="260" /> |
+
+### 4. Mode Kuis Pilihan Ganda (Mode Fokus)
+
+| Kuis Berlangsung (Opsi 1–4 Vertikal Rata Tengah) | Ringkasan Hasil Kuis (Akurasi, Poin & Streak) |
+| :---: | :---: |
+| <img src="screenshots/06_mode_kuis_aktif.jpg" alt="Mode Kuis Berlangsung" width="240" /> | <img src="screenshots/07_hasil_kuis.jpg" alt="Ringkasan Hasil Kuis" width="240" /> |
+
+### 5. Manajemen Kartu Aksara (CRUD & Validasi Form)
+
+| Form Tambah Kartu Aksara & Validasi Error |
+| :---: |
+| <img src="screenshots/08_form_tambah_kartu_validasi.jpg" alt="Form Tambah Kartu dan Validasi" width="260" /> |
