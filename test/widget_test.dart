@@ -69,28 +69,43 @@ void main() {
     expect(find.text('PERTANYAAN 1 DARI 5'), findsNothing);
   });
 
-  testWidgets('Splash screen biru tampil lalu masuk ke landing Kuisoner & Mulai Belajar', (
-    tester,
-  ) async {
-    await tester.binding.setSurfaceSize(const Size(390, 844));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    SharedPreferences.setMockInitialValues({});
-    await initializeDateFormatting('id_ID');
-    final prefs = await SharedPreferences.getInstance();
+  testWidgets(
+    'Splash screen AksaraBuddy beranimasi ke atas + logo dengan 1 tombol Lanjut ke kuesioner',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      SharedPreferences.setMockInitialValues({});
+      await initializeDateFormatting('id_ID');
+      final prefs = await SharedPreferences.getInstance();
 
-    await tester.pumpWidget(
-      AksaraApp(
-        service: LeitnerService(prefs),
-        splashDuration: const Duration(milliseconds: 500),
-      ),
-    );
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Cara seru mengenal & membaca Aksara Bali'), findsOneWidget);
+      await tester.pumpWidget(
+        AksaraApp(
+          service: LeitnerService(prefs),
+          splashDuration: const Duration(milliseconds: 500),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 120));
+      expect(find.text('AksaraBuddy'), findsOneWidget);
+      final initialY = tester.getCenter(find.text('AksaraBuddy')).dy;
 
-    await tester.pump(const Duration(milliseconds: 800));
-    expect(find.text('Kuisoner'), findsOneWidget);
-    expect(find.text('Mulai Belajar'), findsOneWidget);
-  });
+      // Selesaikan animasi pembuka: AksaraBuddy naik ke atas, logo muncul, hanya 1 tombol Lanjut
+      await tester.pump(const Duration(milliseconds: 1750));
+      final finalY = tester.getCenter(find.text('AksaraBuddy')).dy;
+      expect(finalY, lessThan(initialY - 120));
+      expect(find.text('Lanjut'), findsOneWidget);
+      expect(find.text('Kuisoner'), findsNothing);
+      expect(find.text('Mulai Belajar'), findsNothing);
+
+      // Tekan Lanjut langsung masuk ke kuesioner
+      await tester.tap(find.text('Lanjut'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(
+        find.text('Halo! Seberapa kenal kamu dengan Aksara Bali?'),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets(
     'Alur lengkap splash -> kuisoner -> beranda bento -> flashcard -> statistik -> kuis -> deck CRUD',
@@ -109,10 +124,10 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text('Belajar Aksara Bali'), findsOneWidget);
+      expect(find.text('AksaraBuddy'), findsOneWidget);
 
-      await tester.pump(const Duration(milliseconds: 600));
-      await tester.tap(find.text('Kuisoner'));
+      await tester.pump(const Duration(milliseconds: 1800));
+      await tester.tap(find.text('Lanjut'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
 

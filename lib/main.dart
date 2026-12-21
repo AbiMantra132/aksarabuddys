@@ -113,19 +113,21 @@ class _AppRootState extends State<_AppRoot> {
   @override
   Widget build(BuildContext context) {
     final profile = context.watch<ProfileService>();
+    final needsOnboarding = !profile.completedOnboarding;
     final Widget screen;
     if (_showSplash) {
       screen = SplashScreen(
         key: const ValueKey('splash'),
+        requireAction: needsOnboarding,
         duration: widget.splashDuration,
         onFinished: () {
           if (mounted) setState(() => _showSplash = false);
         },
       );
-    } else if (!profile.completedOnboarding) {
+    } else if (needsOnboarding) {
       screen = AssessmentScreen(
         key: const ValueKey('assessment'),
-        showWelcome: true,
+        showWelcome: false,
         onCompleted: profile.saveLevel,
       );
     } else {
