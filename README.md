@@ -2,15 +2,15 @@
 
 # AksaraBuddy — Belajar Aksara Bali
 
-**Aplikasi Flashcard Interaktif Aksara Bali berbasis Sistem 5 Kotak Leitner**
+**Aplikasi Flashcard Aksara Bali dengan Flutter, Provider, SharedPreferences, dan Sistem 5 Kotak Leitner**
 
 ![Flutter](https://img.shields.io/badge/Flutter-Stable-1D56E8?style=flat-square&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?style=flat-square&logo=dart&logoColor=white)
 ![State Management](https://img.shields.io/badge/State-Provider-103399?style=flat-square)
-![Tests](https://img.shields.io/badge/Tests-17%20Passing-00B843?style=flat-square)
-![Dataset](https://img.shields.io/badge/Dataset-75%20Aksara%20%287%20Kategori%29-2563EB?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-17%20Passed-00B843?style=flat-square)
+![Dataset](https://img.shields.io/badge/Dataset-75%20Cards%20%287%20Categories%29-2563EB?style=flat-square)
 
-[Fitur Utama](#fitur-utama) · [Aturan Leitner](#aturan-bisnis-5-kotak-leitner) · [Cara Kerja & Alur Data](#cara-kerja--alur-data-aplikasi) · [Struktur Branch](#struktur-branch-git) · [Screenshot](#screenshot-aplikasi) · [Cara Menjalankan](#cara-menjalankan)
+[Fitur & Implementasi](#fitur--implementasi) · [Aturan Bisnis Leitner](#aturan-bisnis-5-kotak-leitner) · [Arsitektur & Alur Data](#arsitektur--alur-data) · [Struktur Branch Git](#struktur-branch-git) · [Screenshot](#screenshot-aplikasi) · [Build & Test](#cara-menjalankan-pengujian--build)
 
 </div>
 
@@ -18,148 +18,149 @@
 
 ## Identitas Proyek (UAS)
 
-| Informasi | Detail |
+| Field | Nilai |
 | :--- | :--- |
-| **Nama Mahasiswa** | Ida Bagus Dharma Abimantra |
+| **Nama** | Ida Bagus Dharma Abimantra |
 | **NIM** | `2401020051` |
-| **Judul Aplikasi** | Belajar Aksara Bali (`AksaraBuddy`) |
+| **Aplikasi** | Belajar Aksara Bali (`AksaraBuddy`) |
 | **Mata Kuliah** | Pemrograman Mobile (`IF23P1903`) — Kelas TI PAGI2 (Kelas B) |
 | **Dosen Pengampu** | Ida Bagus Kresna Sudiatmika, S.Kom., M.T. |
 
 ---
 
-## Fitur Utama
+## Fitur & Implementasi
 
-| Modul | Deskripsi Singkat |
+| Fitur | Implementasi Teknis |
 | :--- | :--- |
-| **Splash & Kuesioner Level** | Animasi pembuka `AksaraBuddy` dengan tombol tunggal **Lanjut** menuju 5 pertanyaan penentuan level (*Pemula*, *Menengah*, *Mahir*) yang tersimpan permanen. |
-| **Mode Belajar Flashcard (Leitner)** | Kartu 3D flip 180° dengan font offline `Noto Sans Balinese`, filter jatuh tempo hari ini, tombol **Salah / Benar**, tab **Baca Kalimat**, serta simulasi **+1 Hari**. |
-| **Katalog 75 Kartu & CRUD** | 75 aksara dalam 7 kategori (*Wianjana*, *Pengangge Suara*, *Pengangge Tengenan*, *Gantungan & Gempelan*, *Aksara Suara*, *Swalalita*, *Angka Bali*), lengkap dengan pencarian, filter tahap, dan CRUD tervalidasi. |
-| **Mode Kuis Pilihan Ganda** | Dimulai dari lobby (**MULAI KUIS**), tanpa batas waktu, 4 opsi vertikal (1–4) rata tengah yang diacak & unik, halaman terkunci selama kuis, auto-lanjut soal berikutnya, serta skor streak (`1.0x–2.0x`). |
-| **Statistik 5 Kotak Leitner** | Cincin persentase hafalan berbobot, metrik ringkas, grafik batang kapsul vertikal **Tahap 1–5**, dan kartu **Rincian Hafalan** dengan pratinjau aksara per tahap. |
-| **Audio Pelafalan (Bonus)** | Text-to-Speech (`flutter_tts`) untuk melafalkan setiap huruf aksara, contoh kata, maupun kalimat secara langsung. |
+| **Splash & Onboarding Kuesioner** | `SplashScreen` dengan `AnimationController` + tombol tunggal **Lanjut** ke `AssessmentScreen` (5 soal). Hasil skor dihitung `LearningLevel.fromAssessmentScore()` dan disimpan ke `SharedPreferences` (`onboarding_done_v1`, `learning_level_v1`) via `ProfileService`. |
+| **Mode Belajar Flashcard (Leitner)** | `StudyScreen` menampilkan kartu hasil filter `LeitnerService.dueOn(today)` (`nextReviewDate <= today`). Kartu memakai animasi flip 3D (`Matrix4`), font offline `Noto Sans Balinese`, tombol **Salah / Benar** ke `LeitnerService.answer()`, tab `SentenceStudyView`, serta simulasi `advanceDay()` (+1 hari). |
+| **Katalog 75 Kartu & CRUD** | `CatalogScreen` & `CardFormScreen` mengelola 75 `AksaraCard` dalam 7 `AksaraCategory` (*Wianjana*, *Pengangge Suara*, *Pengangge Tengenan*, *Gantungan*, *Aksara Suara*, *Swalalita*, *Angka Bali*). Mendukung pencarian, filter kategori/tahap, validasi via `AksaraCardValidator`, dan persistensi JSON di `SharedPreferences` melalui `LeitnerStorage`. |
+| **Mode Kuis Pilihan Ganda** | `QuizScreen` memakai sealed state (`QuizReady`, `QuizActive`, `QuizCompleted`). Pilihan jawaban unik dan diacak oleh `QuizPoolBuilder`. Saat `QuizActive`, navigasi bawah dan tombol back dikunci dengan `PopScope`, opsi tersusun vertikal 1–4, auto-advance via `Timer`, dan skor dihitung `QuizScoringRules` (multiplier streak `1.0x–2.0x`). |
+| **Statistik 5 Kotak Leitner** | `BoxStatsScreen` membaca `countsOn(today)`, `cardsInBox()`, dan `masteryRatioOn(today)` secara reaktif via `context.watch<LeitnerService>()`, lalu merender `StatsMasteryBanner`, `VerticalBoxChart`, dan `BoxStatRow` untuk Tahap 1–5. |
+| **Audio Pelafalan (Bonus)** | `TtsService` berbasis `flutter_tts` (`id-ID`) untuk pelafalan aksara, contoh kata, dan kalimat. |
 
 ---
 
 ## Aturan Bisnis 5 Kotak Leitner
 
-Semua kartu baru dimulai di **Tahap 1 (Kotak 1)**. Jawaban **Benar** menaikkan kartu +1 kotak (maksimal Kotak 5), sedangkan jawaban **Salah** mengembalikan kartu ke **Kotak 1** untuk diulang esok hari.
+Aturan penjadwalan diimplementasikan sebagai pure Dart class tanpa dependency widget di [`lib/services/leitner_rules.dart`](lib/services/leitner_rules.dart):
 
-| Kotak | Label UI | Status Hafalan | Jadwal Ulang | Bobot Progres |
-| :---: | :--- | :--- | :---: | :---: |
-| **1** | Tahap 1 | Baru Kenal | **1 hari** | `0%` |
-| **2** | Tahap 2 | Mulai Ingat | **2 hari** | `25%` |
-| **3** | Tahap 3 | Makin Lancar | **4 hari** | `50%` |
-| **4** | Tahap 4 | Hampir Hafal | **8 hari** | `75%` |
-| **5** | Tahap 5 | Sudah Hafal | **16 hari** | `100%` |
+- `intervals = [1, 2, 4, 8, 16]` hari untuk Kotak 1–5.
+- Kartu baru masuk `box = 1` dengan `nextReviewDate = today`.
+- `correct == true` → `nextBox = min(box + 1, 5)`, `nextReviewDate = answeredOn + intervals[nextBox - 1]`.
+- `correct == false` → `nextBox = 1`, `nextReviewDate = answeredOn + 1 hari`.
 
-**Contoh Uji Wajib (terverifikasi otomatis di [`test/leitner_test.dart`](test/leitner_test.dart)):**
+| Kotak (`box`) | Label UI (`LeitnerStage`) | Interval (`intervals`) | Bobot `masteryRatio()` |
+| :---: | :--- | :---: | :---: |
+| `1` | Tahap 1 · Baru Kenal | `1` hari | `0 / 4` (`0%`) |
+| `2` | Tahap 2 · Mulai Ingat | `2` hari | `1 / 4` (`25%`) |
+| `3` | Tahap 3 · Makin Lancar | `4` hari | `2 / 4` (`50%`) |
+| `4` | Tahap 4 · Hampir Hafal | `8` hari | `3 / 4` (`75%`) |
+| `5` | Tahap 5 · Sudah Hafal | `16` hari | `4 / 4` (`100%`) |
 
-| Skenario Uji | Hasil Diharapkan |
+**Unit Test Contoh Uji Wajib ([`test/leitner_test.dart`](test/leitner_test.dart)):**
+
+| Input `LeitnerRules.schedule()` | Output `CardProgress` |
 | :--- | :--- |
-| Kotak 2 dijawab **Benar** pada 1 Maret | Pindah ke **Kotak 3**, muncul lagi **5 Maret** (+4 hari) |
-| Kotak 4 dijawab **Salah** pada 1 Maret | Kembali ke **Kotak 1**, muncul lagi **2 Maret** (+1 hari) |
-| Kotak 5 dijawab **Benar** pada 1 Maret | Tetap di **Kotak 5**, muncul lagi **17 Maret** (+16 hari) |
+| `box: 2, correct: true, answeredOn: 2026-03-01` | `box: 3, nextReviewDate: 2026-03-05` |
+| `box: 4, correct: false, answeredOn: 2026-03-01` | `box: 1, nextReviewDate: 2026-03-02` |
+| `box: 5, correct: true, answeredOn: 2026-03-01` | `box: 5, nextReviewDate: 2026-03-17` |
 
 ---
 
-## Cara Kerja & Alur Data Aplikasi
+## Arsitektur & Alur Data
 
-Aplikasi memisahkan kode tampilan (*UI*) dari kode logika dan penyimpanan data. Pengelolaan data bersama memakai **`Provider`** (`ChangeNotifier`), sedangkan penyimpanan lokal memakai **`SharedPreferences`** agar progres tetap tersimpan saat aplikasi ditutup.
+State management menggunakan **`MultiProvider`** + **`ChangeNotifierProvider`** (`LeitnerService`, `ProfileService`). Pemisahan layer mengikuti pola `UI -> Service -> Pure Logic & Local Storage -> notifyListeners() -> UI Rebuild`:
 
 ```mermaid
 flowchart LR
-    A["1. Pengguna Menekan Tombol\n(Benar / Salah / Simpan Kartu)"] --> B["2. Service Menerima Aksi\n(LeitnerService / ProfileService)"]
-    B --> C["3. Hitung Aturan Leitner\n(pindah kotak & tanggal ulang)"]
+    A["Widget Event\n(onTap / onSubmit)"] -->|"context.read()"| B["ChangeNotifier Service\n(LeitnerService / ProfileService)"]
+    B --> C["Pure Dart Logic\n(LeitnerRules / AksaraCardValidator)"]
     C --> B
-    B --> D["4. Simpan ke Memori HP\n(SharedPreferences)"]
-    B --> E["5. Semua Layar Otomatis Update\n(Beranda, Belajar, Kartu, Statistik)"]
+    B -->|"toJson() / setString()"| D["SharedPreferences\n(LeitnerStorage)"]
+    B -->|"notifyListeners()"| E["Widget Rebuild\n(context.watch())"]
 ```
 
-**Penjelasan alur data dari input sampai tampil di layar:**
-1. **Pengguna Menekan Tombol:** Pengguna melakukan aksi di layar (misalnya menekan **Benar/Salah** di flashcard, menambah kartu baru, atau memilih level kuesioner).
-2. **Service Menerima Aksi:** Layar mengirim data ke `LeitnerService` atau `ProfileService` menggunakan `context.read()`.
-3. **Hitung Aturan Leitner:** Fungsi di `LeitnerRules` menentukan kotak tujuan baru dan jadwal ulangnya (`1, 2, 4, 8, atau 16 hari`).
-4. **Simpan ke Memori HP:** Data terbaru langsung disimpan ke `SharedPreferences` agar tidak hilang saat aplikasi ditutup dan dibuka kembali.
-5. **Layar Otomatis Update:** Service memanggil `notifyListeners()`, sehingga semua halaman yang memantau dengan `context.watch()` (**Beranda**, **Mode Belajar**, **Kartu**, dan **Statistik**) langsung menampilkan data terbaru.
+**Alur eksekusi data secara berurutan:**
+1. **`main.dart`:** Membuka `SharedPreferences.getInstance()`, menginisialisasi `LeitnerService` & `ProfileService` (hydrating data tersimpan), lalu menyediakan keduanya melalui `MultiProvider`.
+2. **Routing Root (`_AppRoot`):** Menggunakan `context.watch<ProfileService>()` untuk menentukan layar aktif: `SplashScreen` → `AssessmentScreen` (jika `!completedOnboarding`) → `HomeShell` (jika `completedOnboarding == true`).
+3. **Mutasi State:** Event tombol di UI memanggil method service lewat `context.read<T>()` (misalnya `answer()`, `addCard()`, `updateCard()`, `deleteCard()`, `saveLevel()`).
+4. **Validasi & Persistensi:** Service memanggil `LeitnerRules` / `AksaraCardValidator`, meng-update state di memory, memanggil `notifyListeners()`, dan menyimpan snapshot JSON ke `SharedPreferences` (dengan rollback jika proses tulis gagal).
+5. **Reaktif UI:** Seluruh screen yang memanggil `context.watch<LeitnerService>()` (`BerandaScreen`, `StudyScreen`, `CatalogScreen`, `BoxStatsScreen`) otomatis rebuild dengan state terbaru.
 
 ### Struktur Folder (`lib/`)
 
 ```text
 lib/
-├── main.dart         # Titik awal aplikasi, inisialisasi SharedPreferences & Provider
-├── models/           # Struktur data utama (kartu aksara, progres kotak, level, tahap)
-├── data/             # Data bawaan aplikasi (75 aksara Bali, contoh kalimat, soal kuis)
-├── services/         # Aturan kotak Leitner, validasi form, penyimpanan lokal & Provider
-├── screens/          # Halaman utama (Splash, Kuesioner, Beranda, Belajar, Kartu, Kuis, Statistik)
-├── widgets/          # Komponen UI yang dipakai di beberapa halaman (kartu hero, grafik, dll.)
-├── core/             # Pengaturan tema/warna, suara pelafalan (TTS), dan widget dasar
-└── features/         # Komponen tampilan khusus untuk masing-masing fitur
+├── main.dart         # Entry point, SharedPreferences init, MultiProvider & _AppRoot
+├── models/           # Entity model + fromMap/toMap & fromJson/toJson
+├── data/             # Static dataset (75 AksaraCard, SentenceItem, PracticeExercise)
+├── services/         # LeitnerRules, AksaraCardValidator, LeitnerStorage, ChangeNotifier services
+├── screens/          # Top-level screens (Splash, Assessment, HomeShell, Beranda, Study, Catalog, Quiz, BoxStats, CardForm)
+├── widgets/          # Shared reusable widgets (BerandaHeroCard, BerandaBentoGrid, VerticalBoxChart, BoxStatRow)
+├── core/             # AppTheme, AppColorTokens, TtsService, BalineseText, base widgets
+└── features/         # Feature-scoped presentation & domain widgets (onboarding, learning, practice, library, home)
 ```
 
 ---
 
 ## Struktur Branch Git
 
-Pengembangan fitur dipisah per branch **`feature/*`** sebelum digabung ke `develop` dan dirilis ke `main`:
+Pengembangan dipisah menggunakan subset branch `feature/*` sebelum integrasi ke `develop` dan rilis ke `main`:
 
-| Branch | Peran / Cakupan Fitur |
+| Branch | Scope Modul |
 | :--- | :--- |
-| `main` | Branch rilis stabil produksi (`v1.0.0`, lulus `flutter test` & `flutter analyze`). |
-| `develop` | Branch integrasi utama tempat penggabungan seluruh branch fitur. |
-| `feature/onboarding-kuesioner` | Splash screen animasi pembuka, kuesioner 5 soal, dan penentuan level awal. |
-| `feature/belajar-leitner` | Flashcard 3D 180°, penjadwalan 5 Kotak Leitner (`1–16` hari), dan Baca Kalimat. |
-| `feature/kartu-crud` | Katalog 75 aksara (7 kategori), pencarian, filter tahap, dan form CRUD tervalidasi. |
-| `feature/kuis-wayground` | Mode Kuis fokus (lobby start, opsi vertikal 1–4, auto-lanjut, skor streak). |
-| `feature/statistik-progres` | Ringkasan hafalan berbobot, grafik kapsul Tahap 1–5, dan Rincian Hafalan. |
+| `main` | Branch release stabil (`v1.0.0`, lolos `flutter analyze` & `flutter test`). |
+| `develop` | Branch integrasi seluruh branch `feature/*`. |
+| `feature/onboarding-kuesioner` | `SplashScreen`, `AksaraBuddyLogo`, `AssessmentScreen`, `ProfileService`. |
+| `feature/belajar-leitner` | `StudyScreen`, `FlashcardWidget`, `LeitnerRules`, `LeitnerService`, `SentenceStudyView`. |
+| `feature/kartu-crud` | `CatalogScreen`, `CardFormScreen`, `AksaraCardValidator`, `LeitnerStorage`. |
+| `feature/kuis-wayground` | `QuizScreen`, `QuizLobbyView`, `QuizChoicesList`, `QuizScoringRules`, `QuizPoolBuilder`. |
+| `feature/statistik-progres` | `BoxStatsScreen`, `StatsMasteryBanner`, `VerticalBoxChart`, `BoxStatRow`. |
 
 ---
 
 ## Screenshot Aplikasi
 
-### 1. Splash Screen & Kuesioner Penentuan Level
+### 1. Splash Screen & Onboarding Kuesioner
 
-| Splash Screen | Kuesioner (1 dari 5) | Hasil Kuesioner & Level |
+| Splash Screen | Kuesioner (1 dari 5) | Hasil Kuesioner & Pilih Level |
 | :---: | :---: | :---: |
 | <img src="screenshots/01_splash_screen.png" alt="Splash Screen AksaraBuddy" width="220" /> | <img src="screenshots/02_kuesioner_pertanyaan.jpg" alt="Kuesioner Pertanyaan 1 dari 5" width="220" /> | <img src="screenshots/03_hasil_kuesioner_level.jpg" alt="Hasil Kuesioner Pilih Level" width="220" /> |
 
 ### 2. Mode Belajar Flashcard & Statistik 5 Kotak Leitner
 
-| Flashcard Depan + TTS | Flashcard Belakang (Benar/Salah) | Statistik 5 Kotak Leitner |
+| Flashcard Front + TTS | Flashcard Back (Salah / Benar) | Statistik 5 Kotak Leitner |
 | :---: | :---: | :---: |
 | <img src="screenshots/04_flashcard_depan.jpg" alt="Flashcard Sisi Depan" width="220" /> | <img src="screenshots/05_flashcard_belakang.jpg" alt="Flashcard Sisi Belakang" width="220" /> | <img src="screenshots/09_statistik_leitner.jpg" alt="Statistik 5 Kotak Leitner" width="220" /> |
 
-### 3. Mode Kuis Pilihan Ganda & CRUD Kartu Aksara
+### 3. Mode Kuis & Form CRUD Kartu Aksara
 
-| Kuis Berlangsung (Opsi 1–4) | Ringkasan Hasil Kuis | Form Tambah Kartu & Validasi |
+| QuizActive (Opsi 1–4 Vertikal) | QuizCompleted (Skor & Streak) | CardFormScreen (Validasi Error) |
 | :---: | :---: | :---: |
 | <img src="screenshots/06_mode_kuis_aktif.jpg" alt="Mode Kuis Berlangsung" width="220" /> | <img src="screenshots/07_hasil_kuis.jpg" alt="Ringkasan Hasil Kuis" width="220" /> | <img src="screenshots/08_form_tambah_kartu_validasi.jpg" alt="Form Tambah Kartu dan Validasi" width="220" /> |
 
 ---
 
-## Cara Menjalankan
+## Cara Menjalankan, Pengujian & Build
 
-Pastikan **Flutter SDK (stable terbaru, Dart 3)** dan emulator/perangkat Android sudah terpasang.
+Prasyarat: **Flutter SDK (stable, Dart 3)** dan Android SDK / emulator.
 
 ```sh
-# 1. Install dependensi
+# Install dependencies
 flutter pub get
 
-# 2. Jalankan di emulator / perangkat Android
+# Jalankan aplikasi (debug)
 flutter run
-```
 
-### Pengujian & Build APK Release
-
-```sh
-# Analisis statis (0 error)
+# Static analysis (0 error)
 flutter analyze
 
-# Jalankan 17 unit & widget test
+# Jalankan 17 automated tests (11 unit test + 6 widget test)
 flutter test
 
-# Build APK Release
+# Build release APK
 flutter build apk --release
 ```
 
-Output APK release: `build/app/outputs/flutter-apk/aksarabuddy.apk`.
+Output release APK: `build/app/outputs/flutter-apk/aksarabuddy.apk`.
