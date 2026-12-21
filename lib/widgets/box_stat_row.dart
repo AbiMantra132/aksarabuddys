@@ -6,8 +6,9 @@ import '../core/widgets/tactile_tile.dart';
 import '../models/aksara_card.dart';
 import '../models/leitner_stage.dart';
 
-/// Playful 3D Bento Stage Mastery Card mirroring Beranda's exact color-coded
-/// 5-Box Leitner system with chunky Duolingo glossy progress bar.
+/// Redesigned pure-white Statistics breakdown card for each Leitner box:
+/// clean alignment, high-contrast soft-blue pills & progress track, and crisp
+/// Balinese script preview chips.
 class BoxStatRow extends StatelessWidget {
   const BoxStatRow({
     super.key,
@@ -25,10 +26,10 @@ class BoxStatRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final t = Theme.of(context).textTheme;
     final stage = LeitnerStage.forBox(box);
     final ratio = totalCards == 0 ? 0.0 : cards.length / totalCards;
     final color = c.boxColor(box);
-    final badgeFg = c.boxForeground(box);
     final preview = cards.take(6).toList();
     final extra = cards.length - preview.length;
 
@@ -37,7 +38,7 @@ class BoxStatRow extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacingTokens.space16),
       decoration: BoxDecoration(
         color: c.surfaceLowest,
-        borderRadius: BorderRadius.circular(AppSpacingTokens.radius24),
+        borderRadius: BorderRadius.circular(AppSpacingTokens.radius20),
         border: Border.all(color: c.outlineVariant, width: 1.2),
       ),
       child: Column(
@@ -56,11 +57,11 @@ class BoxStatRow extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  '$box',
-                  style: TextStyle(
-                    fontSize: 17,
+                  'K$box',
+                  style: const TextStyle(
+                    fontSize: 13.5,
                     fontWeight: FontWeight.w800,
-                    color: badgeFg,
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -70,22 +71,15 @@ class BoxStatRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${stage.stageLabel} • ${stage.title}',
+                      stage.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: c.inkPrimary,
-                      ),
+                      style: t.titleMedium,
                     ),
+                    const SizedBox(height: 2),
                     Text(
-                      'Kotak $box · Ulang tiap $intervalDays hari',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: c.inkSecondary,
-                      ),
+                      'Diulang tiap $intervalDays hari',
+                      style: t.bodySmall,
                     ),
                   ],
                 ),
@@ -94,20 +88,20 @@ class BoxStatRow extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacingTokens.space12,
-                  vertical: AppSpacingTokens.space4 + 1,
+                  vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: c.surfaceLowest,
+                  color: cards.isEmpty ? c.surfaceLow : c.accentSoft,
                   borderRadius: BorderRadius.circular(
                     AppSpacingTokens.radiusFull,
                   ),
                 ),
                 child: Text(
-                  '${cards.length} kartu',
+                  '${cards.length} aksara',
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
-                    color: c.inkPrimary,
+                    color: cards.isEmpty ? c.inkSecondary : c.accent,
                   ),
                 ),
               ),
@@ -116,27 +110,28 @@ class BoxStatRow extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.space12),
           GlossyProgressBar(
             value: ratio,
-            height: 14,
-            trackColor: c.surfaceLowest,
+            height: 10,
+            trackColor: c.surfaceHigh,
             fillColor: color,
           ),
           if (preview.isNotEmpty) ...[
             const SizedBox(height: AppSpacingTokens.space12),
             Wrap(
               spacing: AppSpacingTokens.space8,
-              runSpacing: AppSpacingTokens.space4,
+              runSpacing: AppSpacingTokens.space8 - 2,
               children: [
                 for (final card in preview)
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacingTokens.space8,
-                      vertical: 2,
+                      horizontal: AppSpacingTokens.space8 + 2,
+                      vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: c.surfaceLowest,
+                      color: c.surfaceLow,
                       borderRadius: BorderRadius.circular(
                         AppSpacingTokens.radius12,
                       ),
+                      border: Border.all(color: c.outlineVariant, width: 1),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -147,11 +142,11 @@ class BoxStatRow extends StatelessWidget {
                           color: c.inkPrimary,
                           semanticLabel: card.latin,
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: 5),
                         Text(
                           card.shortTileLabel,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 12.5,
                             fontWeight: FontWeight.w700,
                             color: c.inkPrimary,
                           ),
@@ -161,14 +156,10 @@ class BoxStatRow extends StatelessWidget {
                   ),
                 if (extra > 0)
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    padding: const EdgeInsets.symmetric(vertical: 5),
                     child: Text(
                       '+$extra lainnya',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: c.inkSecondary,
-                      ),
+                      style: t.bodySmall?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
               ],

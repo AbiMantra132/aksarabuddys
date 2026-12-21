@@ -152,25 +152,37 @@ class _CardFormScreenState extends State<CardFormScreen> {
                       AppSpacingTokens.space24 + bottomInset,
                     ),
                     sliver: SliverToBoxAdapter(
-                      child: CardFormFields(
-                        formKey: _formKey,
-                        glyph: _glyph,
-                        latin: _latin,
-                        word: _word,
-                        translit: _translit,
-                        meaning: _meaning,
-                        emoji: _emoji,
-                        usageNote: _usageNote,
-                        category: _category,
-                        onCategoryChanged: (cat) => setState(() {
-                          _category = cat;
-                          _dirty = true;
-                        }),
-                        existingCards: service.cards,
-                        editingLatin: widget.editing?.latin,
-                        isEditing: _isEditing,
-                        saving: service.saving,
-                        onSubmit: _submit,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            _isEditing
+                                ? 'Perbarui detail aksara atau contoh kata untuk latihan flashcard.'
+                                : 'Buat kartu aksara buatan sendiri untuk melatih huruf atau kosakata Bali tambahanmu.',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          const SizedBox(height: AppSpacingTokens.space12),
+                          CardFormFields(
+                            formKey: _formKey,
+                            glyph: _glyph,
+                            latin: _latin,
+                            word: _word,
+                            translit: _translit,
+                            meaning: _meaning,
+                            emoji: _emoji,
+                            usageNote: _usageNote,
+                            category: _category,
+                            onCategoryChanged: (cat) => setState(() {
+                              _category = cat;
+                              _dirty = true;
+                            }),
+                            existingCards: service.cards,
+                            editingLatin: widget.editing?.latin,
+                            isEditing: _isEditing,
+                            saving: service.saving,
+                            onSubmit: _submit,
+                          ),
+                        ],
                       ),
                     ),
                   ),

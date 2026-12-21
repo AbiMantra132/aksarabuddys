@@ -107,22 +107,48 @@ class AppTheme {
           .apply(bodyColor: tokens.inkPrimary, displayColor: tokens.inkPrimary)
           .copyWith(
             headlineMedium: base.textTheme.headlineMedium?.copyWith(
+              fontSize: 28,
+              color: tokens.inkPrimary,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.6,
+              height: 1.15,
+            ),
+            headlineSmall: base.textTheme.headlineSmall?.copyWith(
+              fontSize: 24,
+              color: tokens.inkPrimary,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.5,
+              height: 1.2,
+            ),
+            titleLarge: base.textTheme.titleLarge?.copyWith(
+              fontSize: 20,
               color: tokens.inkPrimary,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.4,
             ),
-            headlineSmall: base.textTheme.headlineSmall?.copyWith(
+            titleMedium: base.textTheme.titleMedium?.copyWith(
+              fontSize: 16,
               color: tokens.inkPrimary,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.2,
             ),
-            titleLarge: base.textTheme.titleLarge?.copyWith(
-              color: tokens.inkPrimary,
-              fontWeight: FontWeight.w800,
+            bodyMedium: base.textTheme.bodyMedium?.copyWith(
+              fontSize: 14,
+              color: tokens.inkSecondary,
+              fontWeight: FontWeight.w500,
+              height: 1.4,
             ),
-            titleMedium: base.textTheme.titleMedium?.copyWith(
-              color: tokens.inkPrimary,
-              fontWeight: FontWeight.w700,
+            bodySmall: base.textTheme.bodySmall?.copyWith(
+              fontSize: 13,
+              color: tokens.inkSecondary,
+              fontWeight: FontWeight.w500,
+              height: 1.35,
+            ),
+            labelSmall: base.textTheme.labelSmall?.copyWith(
+              fontSize: 11.5,
+              color: tokens.accent,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.8,
             ),
           ),
     );

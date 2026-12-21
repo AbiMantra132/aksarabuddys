@@ -1,6 +1,7 @@
 import '../services/leitner_service.dart';
 
-/// Staged Duolingo-inspired progression metadata mapped 1:1 to Leitner Boxes 1-5.
+/// Clean, natural progression metadata mapped 1:1 to Leitner Boxes 1-5
+/// (intervals: 1, 2, 4, 8, 16 days) without over-specifying "Tahap" jargon.
 class LeitnerStage {
   const LeitnerStage({
     required this.box,
@@ -19,38 +20,38 @@ class LeitnerStage {
   static const List<LeitnerStage> all = [
     LeitnerStage(
       box: 1,
-      stageLabel: 'Tahap 1',
+      stageLabel: 'Kotak 1',
       title: 'Baru Kenal',
       intervalDays: 1,
-      encouragement: 'Ulang setiap 1 hari agar makin akrab!',
+      encouragement: 'Diulang tiap 1 hari agar cepat akrab.',
     ),
     LeitnerStage(
       box: 2,
-      stageLabel: 'Tahap 2',
+      stageLabel: 'Kotak 2',
       title: 'Mulai Ingat',
       intervalDays: 2,
-      encouragement: 'Keren! Ulang lagi setiap 2 hari.',
+      encouragement: 'Diulang tiap 2 hari untuk memperkuat ingatan.',
     ),
     LeitnerStage(
       box: 3,
-      stageLabel: 'Tahap 3',
+      stageLabel: 'Kotak 3',
       title: 'Makin Lancar',
       intervalDays: 4,
-      encouragement: 'Ingatan makin kuat, ulang tiap 4 hari.',
+      encouragement: 'Diulang tiap 4 hari saat mulai lancar membaca.',
     ),
     LeitnerStage(
       box: 4,
-      stageLabel: 'Tahap 4',
+      stageLabel: 'Kotak 4',
       title: 'Hampir Hafal',
       intervalDays: 8,
-      encouragement: 'Sedikit lagi mahir! Ulang tiap 8 hari.',
+      encouragement: 'Diulang tiap 8 hari menuju hafal penuh.',
     ),
     LeitnerStage(
       box: 5,
-      stageLabel: 'Tahap 5',
-      title: 'Mahir Aksara',
+      stageLabel: 'Kotak 5',
+      title: 'Sudah Hafal',
       intervalDays: 16,
-      encouragement: 'Mantap! Kartu bertahan di memori jangka panjang.',
+      encouragement: 'Tersimpan di memori jangka panjang (ulang 16 hari).',
     ),
   ];
 

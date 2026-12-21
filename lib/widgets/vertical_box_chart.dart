@@ -32,11 +32,7 @@ class VerticalBoxChart extends StatelessWidget {
                   'Distribusi Kartu per Kotak',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: c.inkPrimary,
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
               Text(

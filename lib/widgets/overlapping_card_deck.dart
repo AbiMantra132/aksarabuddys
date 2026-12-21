@@ -5,9 +5,10 @@ import 'package:intl/intl.dart';
 import '../core/theme/app_tokens.dart';
 import '../core/widgets/balinese_text.dart';
 import '../models/aksara_card.dart';
+import '../models/leitner_stage.dart';
 
-/// Minimalist Blue & White typographic Aksara card with soft blue glyph tile,
-/// clear Latin hierarchy, and tonal blue Leitner status (zero rainbow clutter).
+/// Clean pure-white Aksara card with balanced text hierarchy, clear Indonesian
+/// status pill, and consistent typography scale across the app.
 class OverlappingDeckCard extends StatelessWidget {
   const OverlappingDeckCard({
     super.key,
@@ -32,23 +33,27 @@ class OverlappingDeckCard extends StatelessWidget {
   final VoidCallback onAudio;
   final VoidCallback onEdit;
 
-  String _dueLabel() {
+  String _reviewLabel() {
     final diff = nextReviewDate.difference(today).inDays;
-    if (diff <= 0) return 'Hari ini';
-    if (diff == 1) return 'Besok';
-    return DateFormat('d MMM', 'id_ID').format(nextReviewDate);
+    if (diff <= 0) return 'Siap dipelajari';
+    if (diff == 1) return 'Ulang besok';
+    return 'Ulang ${DateFormat('d MMM', 'id_ID').format(nextReviewDate)}';
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final t = Theme.of(context).textTheme;
     final tone = c.boxColor(box);
+    final stage = LeitnerStage.forBox(box);
 
     return Padding(
-      padding: EdgeInsets.only(bottom: isLast ? 0 : AppSpacingTokens.space12 - 2),
+      padding: EdgeInsets.only(
+        bottom: isLast ? 0 : AppSpacingTokens.space12 - 2,
+      ),
       child: Semantics(
         button: true,
-        label: '${card.latin}, Kotak $box, jatuh tempo ${_dueLabel()}',
+        label: '${card.latin}, ${stage.title}, ${_reviewLabel()}',
         child: Material(
           color: c.surfaceLowest,
           borderRadius: BorderRadius.circular(AppSpacingTokens.radius20),
@@ -72,8 +77,8 @@ class OverlappingDeckCard extends StatelessWidget {
               child: Row(
                 children: [
                   Container(
-                    width: 54,
-                    height: 54,
+                    width: 56,
+                    height: 56,
                     clipBehavior: Clip.none,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
@@ -99,33 +104,36 @@ class OverlappingDeckCard extends StatelessWidget {
                           card.latin,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 16.5,
-                            fontWeight: FontWeight.w800,
-                            color: c.inkPrimary,
-                            letterSpacing: -0.2,
-                          ),
+                          style: t.titleMedium,
                         ),
                         const SizedBox(height: 2),
                         Text(
                           card.childFriendlyExample,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: c.inkSecondary,
-                          ),
+                          style: t.bodySmall,
                         ),
-                        const SizedBox(height: 3),
-                        Text(
-                          'Kotak $box · ${_dueLabel()}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: tone,
+                        const SizedBox(height: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacingTokens.space8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: c.surfaceLow,
+                            borderRadius: BorderRadius.circular(
+                              AppSpacingTokens.radiusFull,
+                            ),
+                          ),
+                          child: Text(
+                            '${stage.title} · ${_reviewLabel()}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: tone,
+                            ),
                           ),
                         ),
                       ],

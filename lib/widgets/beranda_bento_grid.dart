@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 import '../core/theme/app_tokens.dart';
 import '../models/leitner_stage.dart';
 
-/// Typography-first Blue & White Bento Grid for Leitner Stages 1-5 + Tambah
-/// Kartu: bold numeral hierarchy, crisp hairlines, zero emoji clutter.
+/// Typography-first Blue & White Bento Grid for the 5 Leitner boxes + Tambah
+/// Kartu with clear, consistent copywriting and zero overflow on narrow screens.
 class BerandaBentoGrid extends StatelessWidget {
   const BerandaBentoGrid({
     super.key,
@@ -27,7 +27,7 @@ class BerandaBentoGrid extends StatelessWidget {
       crossAxisCount: 2,
       mainAxisSpacing: AppSpacingTokens.space12,
       crossAxisSpacing: AppSpacingTokens.space12,
-      childAspectRatio: 1.48,
+      childAspectRatio: 1.44,
       children: [
         for (final stage in LeitnerStage.all)
           _StageBentoTile(
@@ -60,7 +60,7 @@ class _StageBentoTile extends StatelessWidget {
     final c = context.colors;
     return Semantics(
       button: true,
-      label: '${stage.stageLabel} ${stage.title}, $count kartu',
+      label: '${stage.title}, $count aksara, ulang ${stage.intervalDays} hari',
       child: Material(
         color: c.surfaceLowest,
         borderRadius: BorderRadius.circular(AppSpacingTokens.radius24),
@@ -80,15 +80,18 @@ class _StageBentoTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      stage.stageLabel.toUpperCase(),
-                      style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: tone),
+                    Expanded(
+                      child: Text(
+                        'K${stage.box}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 0.6, color: tone),
+                      ),
                     ),
                     Text(
                       '${stage.intervalDays} hr',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: c.inkSecondary),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.inkSecondary),
                     ),
                   ],
                 ),
@@ -102,15 +105,22 @@ class _StageBentoTile extends StatelessWidget {
                       style: TextStyle(fontSize: 28, height: 1.0, fontWeight: FontWeight.w800, color: count > 0 ? c.inkPrimary : c.inkSecondary, letterSpacing: -0.8),
                     ),
                     const SizedBox(width: 5),
-                    Text('kartu', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.inkSecondary)),
+                    Flexible(
+                      child: Text(
+                        'aksara',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.inkSecondary),
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 4),
                 Text(
                   stage.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c.inkPrimary),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: c.inkPrimary),
                 ),
               ],
             ),
@@ -130,7 +140,7 @@ class _AddCardBentoTile extends StatelessWidget {
     final c = context.colors;
     return Semantics(
       button: true,
-      label: 'Tambah kartu aksara baru',
+      label: 'Tambah kartu aksara buatan sendiri',
       child: Material(
         color: c.accentSoft,
         borderRadius: BorderRadius.circular(AppSpacingTokens.radius24),
@@ -144,10 +154,7 @@ class _AddCardBentoTile extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacingTokens.space16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppSpacingTokens.radius24),
-              border: Border.all(
-                color: c.accent.withValues(alpha: 0.25),
-                width: 1.2,
-              ),
+              border: Border.all(color: c.accent.withValues(alpha: 0.25), width: 1.2),
             ),
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -155,27 +162,15 @@ class _AddCardBentoTile extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      color: c.accent,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.add_rounded,
-                      color: Colors.white,
-                      size: 22,
-                    ),
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle),
+                    child: const Icon(Icons.add_rounded, color: Colors.white, size: 20),
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    'Tambah Kartu',
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w800,
-                      color: c.accent,
-                    ),
-                  ),
+                  Text('Tambah Kartu', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: c.accent)),
+                  const SizedBox(height: 2),
+                  Text('Buat catatan sendiri', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: c.inkSecondary)),
                 ],
               ),
             ),

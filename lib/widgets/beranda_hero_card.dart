@@ -4,21 +4,20 @@ import 'package:flutter/services.dart';
 import '../core/theme/app_tokens.dart';
 import 'aksara_micro_visuals.dart';
 
-/// Pure Blue & White typographic Hero Card on Beranda with giant numeral scale,
-/// custom-coded live progress ring micro-animation, and crisp white pill CTA.
+/// Pure Blue & White Hero Card on Beranda with clean left-aligned vertical
+/// typography (no awkward multi-line Row baseline wrap), live progress ring,
+/// and natural Indonesian copywriting.
 class BerandaHeroCard extends StatelessWidget {
   const BerandaHeroCard({
     super.key,
     required this.dueCount,
     required this.totalCount,
-    required this.activeStageLabel,
     required this.onStartStudy,
     required this.onAdvanceDay,
   });
 
   final int dueCount;
   final int totalCount;
-  final String activeStageLabel;
   final VoidCallback onStartStudy;
   final VoidCallback onAdvanceDay;
 
@@ -49,63 +48,45 @@ class BerandaHeroCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '$activeStageLabel · HARI INI',
+                      'LATIHAN HARI INI',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 11.5,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 1.1,
-                        color: Colors.white.withValues(alpha: 0.78),
+                        letterSpacing: 0.9,
+                        color: Colors.white.withValues(alpha: 0.8),
                       ),
                     ),
                     const SizedBox(height: AppSpacingTokens.space8),
-                    if (hasDue)
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.baseline,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          Text(
-                            '$dueCount',
-                            style: const TextStyle(
-                              fontSize: 44,
-                              height: 1.0,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              letterSpacing: -1.5,
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacingTokens.space8),
-                          Expanded(
-                            child: Text(
-                              'kartu\njatuh tempo',
-                              style: TextStyle(
-                                fontSize: 14,
-                                height: 1.2,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white.withValues(alpha: 0.92),
-                              ),
-                            ),
-                          ),
-                        ],
-                      )
-                    else
-                      const Text(
-                        'Target Hari Ini\nTuntas',
-                        style: TextStyle(
-                          fontSize: 24,
-                          height: 1.15,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.white,
-                          letterSpacing: -0.5,
-                        ),
+                    Text(
+                      hasDue ? '$dueCount Aksara' : 'Semua Selesai',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 30,
+                        height: 1.1,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        letterSpacing: -0.8,
                       ),
-                    const SizedBox(height: AppSpacingTokens.space8),
+                    ),
+                    const SizedBox(height: AppSpacingTokens.space4),
                     Text(
                       hasDue
-                          ? 'Selesai $doneCount dari $totalCount kartu hari ini'
-                          : 'Semua jadwal hari ini sudah dipelajari.',
+                          ? 'Siap dipelajari hari ini'
+                          : 'Target hari ini sudah tuntas',
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 14,
+                        height: 1.35,
                         fontWeight: FontWeight.w600,
+                        color: Colors.white.withValues(alpha: 0.92),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacingTokens.space8),
+                    Text(
+                      'Selesai $doneCount dari $totalCount aksara',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
                         color: Colors.white.withValues(alpha: 0.8),
                       ),
                     ),

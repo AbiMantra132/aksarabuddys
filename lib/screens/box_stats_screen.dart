@@ -9,9 +9,8 @@ import '../widgets/box_stat_row.dart';
 import '../widgets/stats_mastery_banner.dart';
 import '../widgets/vertical_box_chart.dart';
 
-/// Unified Playful 3D Bento Statistics screen mirroring Beranda's exact
-/// color saturation, chunky glossy progress bars, capsule chart, and 5-Stage
-/// Leitner Mastery Ladder (Tahap 1 Baru Kenal -> Tahap 5 Mahir Aksara).
+/// Unified Blue & White Statistics screen with clear Indonesian copywriting,
+/// capsule chart, and redesigned white breakdown cards for Kotak 1-5.
 class BoxStatsScreen extends StatelessWidget {
   const BoxStatsScreen({super.key, this.showBack = true});
 
@@ -21,13 +20,13 @@ class BoxStatsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final service = context.watch<LeitnerService>();
     final c = context.colors;
+    final t = Theme.of(context).textTheme;
     final day = service.today;
     final total = service.cards.length;
     final dueCount = service.dueOn(day).length;
     final counts = service.countsOn(day);
     final mastered = counts.last;
-    final learned = total - counts.first;
-    final streakDays = 1 + (learned ~/ 3);
+    final streakDays = 1 + ((total - counts.first) ~/ 3);
     final masteryRatio = service.masteryRatioOn(day);
     final masteryPct = (masteryRatio * 100).round();
 
@@ -51,15 +50,7 @@ class BoxStatsScreen extends StatelessWidget {
                     AppSpacingTokens.radiusFull,
                   ),
                 ),
-                child: Text(
-                  'HARI KE-$streakDays',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
-                    color: c.accent,
-                  ),
-                ),
+                child: Text('HARI KE-$streakDays', style: t.labelSmall),
               ),
             ),
           ),
@@ -81,7 +72,7 @@ class BoxStatsScreen extends StatelessWidget {
             return Padding(
               padding: EdgeInsets.all(gutter),
               child: StateEmptyView(
-                title: 'Tuntas!',
+                title: 'Belum Ada Kartu',
                 subtitle: 'Tambahkan kartu baru atau muat ulang kartu bawaan.',
                 actionLabel: 'Muat Kartu Bawaan',
                 onAction: service.saving ? null : service.restoreDefaultCards,
@@ -93,7 +84,7 @@ class BoxStatsScreen extends StatelessWidget {
               SliverPadding(
                 padding: EdgeInsets.fromLTRB(
                   gutter,
-                  AppSpacingTokens.space20,
+                  AppSpacingTokens.space16,
                   gutter,
                   AppSpacingTokens.space24,
                 ),
@@ -109,9 +100,11 @@ class BoxStatsScreen extends StatelessWidget {
                     const SizedBox(height: AppSpacingTokens.space16),
                     VerticalBoxChart(counts: counts),
                     const SizedBox(height: AppSpacingTokens.space20),
+                    Text('Rincian Hafalan', style: t.titleMedium),
+                    const SizedBox(height: AppSpacingTokens.space4),
                     Text(
-                      'Tangga Kemahiran (Tahap 1–5)',
-                      style: Theme.of(context).textTheme.titleMedium,
+                      'Jawaban benar menaikkan aksara ke kotak berikutnya agar jadwal ulang lebih panjang.',
+                      style: t.bodySmall,
                     ),
                     const SizedBox(height: AppSpacingTokens.space12),
                     for (var box = 1; box <= LeitnerService.intervals.length; box++)
